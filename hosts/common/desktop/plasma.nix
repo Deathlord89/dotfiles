@@ -3,11 +3,20 @@
 
   services = {
     # Enable the KDE Plasma Desktop Environment.
-    displayManager.sddm.enable = true;
     desktopManager.plasma6.enable = true;
+    displayManager.sddm = {
+      enable = true;
+      wayland.enable = true;
+    };
   };
 
-  environment.systemPackages = with pkgs; [
-    kdePackages.kate
-  ];
+  environment = {
+    systemPackages = with pkgs; [
+      kdePackages.kate
+      unrar
+    ];
+    # plasma6.excludePackages = with pkgs; [
+    #  kdePackages.ark
+    # ];
+  };
 }

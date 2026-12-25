@@ -130,7 +130,7 @@
 
         NitroX = libFlake.mkHost {
           hostname = "NitroX";
-          desktop = "gnome";
+          desktop = "plasma";
         };
 
         NixosVM = libFlake.mkHost {

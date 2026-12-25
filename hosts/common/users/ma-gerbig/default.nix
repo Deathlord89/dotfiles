@@ -59,6 +59,7 @@ in
         username
         ;
     };
+    backupFileExtension = "bak";
   };
 
 }

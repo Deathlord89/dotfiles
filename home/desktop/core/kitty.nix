@@ -1,5 +1,6 @@
 {
   config,
+  desktop,
   lib,
   pkgs,
   ...
@@ -24,6 +25,8 @@ in
       strip_trailing_spaces = "smart";
       term = "xterm-256color";
       window_padding_width = "2";
+    }
+    // lib.optionalAttrs (desktop == "gnome") {
       # OS specific
       linux_display_server = "x11";
     };
