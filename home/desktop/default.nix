@@ -20,7 +20,7 @@
     mediainfo-gui
     nextcloud-client
     qownnotes
-    zotero
+    #zotero
   ];
 
 }
