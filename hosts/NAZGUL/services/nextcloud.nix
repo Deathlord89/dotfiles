@@ -9,9 +9,6 @@
   backup.restic.enable = true;
 
   sops.secrets = {
-    "nextcloud/adminpass" = {
-      owner = "nextcloud";
-    };
     "nextcloud/web_env.enc" = {
       owner = "nextcloud";
     };
@@ -47,9 +44,6 @@
         dbhost = "/run/postgresql";
         dbname = "nextcloud";
         dbuser = "nextcloud";
-
-        adminuser = "admin";
-        adminpassFile = "${config.sops.secrets."nextcloud/adminpass".path}";
       };
 
       # this only loads the modules, config is below in extraOptions
