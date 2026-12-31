@@ -52,9 +52,6 @@
     # VPN-Confinement
     vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
 
-    # Theming
-    stylix.url = "github:danth/stylix/release-26.11";
-
     # Minecraft server
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
 

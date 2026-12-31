@@ -10,6 +10,6 @@
       latex.enable = true;
       vivaldi.enable = true;
     };
-    stylix.enable = false;
+    #stylix.enable = false;
   };
 }

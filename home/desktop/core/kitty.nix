@@ -1,5 +1,4 @@
 {
-  config,
   desktop,
   lib,
   pkgs,
@@ -30,9 +29,5 @@ in
       # OS specific
       linux_display_server = "x11";
     };
-  };
-
-  stylix.targets.kitty = lib.mkIf config.optional.stylix.enable {
-    enable = true;
   };
 }
