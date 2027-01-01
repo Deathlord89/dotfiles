@@ -56,7 +56,7 @@
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
 
     # Private secrets repo
-    nix-secrets.url = "github:Deathlord89/nix-secrets?shallow=1";
+    nix-secrets.url = "github:Deathlord89/nix-secrets";
   };
 
   outputs =

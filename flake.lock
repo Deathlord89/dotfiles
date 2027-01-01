@@ -233,11 +233,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1791101914,
-        "narHash": "sha256-AwCx4bauKbQ6OLw1fOOu7ws93YXqMMFfV5/IjdJXuQk=",
+        "lastModified": 1798709958,
+        "narHash": "sha256-0M93nI8+enrm06GeFjGvy7S8x1hjjzrLswQXE29ZXZQ=",
         "owner": "Deathlord89",
         "repo": "nix-secrets",
-        "rev": "d6ad22920fb4d5e202481a559863ac9502368bd0",
+        "rev": "2de4b696dc9524049400c154684a3f985ffc3763",
         "type": "github"
       },
       "original": {
