@@ -9,7 +9,7 @@
 }:
 let
   u2fFile =
-    if pkgs.stdenv.isLinux then
+    if pkgs.stdenv.hostPlatform.isLinux then
       "/home/ma-gerbig/.config/Yubico/u2f_keys"
     else
       "/Users/ma-gerbig/.config/Yubico/u2f_keys";
@@ -39,7 +39,7 @@ in
 
     # First key: pamu2fcfg -u <username> -o pam://yubikey > u2f_keys
     # Additional keys: pamu2fcfg -n -o pam://yubikey >> u2f_keys
-    security.pam = lib.optionalAttrs pkgs.stdenv.isLinux {
+    security.pam = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       u2f = {
         enable = true;
         settings = {
