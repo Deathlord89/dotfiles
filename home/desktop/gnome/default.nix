@@ -1,15 +1,4 @@
-{
-  config,
-  lib,
-  libx,
-  pkgs,
-  ...
-}:
-let
-  theme = import (libx.relativeToRoot "themes" + ("/" + config.optional.stylix.theme));
-  polarity = lib.toUpper (lib.substring 0 1 theme.polarity) + lib.substring 1 (-1) theme.polarity;
-in
-{
+{ pkgs, ... }: {
   gtk.enable = true;
 
   dconf.settings = {
@@ -137,12 +126,7 @@ in
   };
 
   gtk.iconTheme = {
-    name = "Papirus-${polarity}";
+    name = "Papirus-dark";
     package = pkgs.papirus-icon-theme;
-  };
-
-  stylix.targets = {
-    gtk = lib.mkIf config.optional.stylix.enable { enable = true; };
-    gnome = lib.mkIf config.optional.stylix.enable { enable = true; };
   };
 }

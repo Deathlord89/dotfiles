@@ -9,9 +9,6 @@
   backup.restic.enable = true;
 
   sops.secrets = {
-    "nextcloud/adminpass" = {
-      owner = "nextcloud";
-    };
     "nextcloud/web_env.enc" = {
       owner = "nextcloud";
     };
@@ -30,7 +27,7 @@
   services = {
     nextcloud = {
       enable = true;
-      package = pkgs.nextcloud33;
+      package = pkgs.nextcloud35;
       hostName = "cloud.${inputs.nix-secrets.domain}";
       # home dir is default: /var/lib/nextcloud
       datadir = "/var/cloud";
@@ -47,9 +44,6 @@
         dbhost = "/run/postgresql";
         dbname = "nextcloud";
         dbuser = "nextcloud";
-
-        adminuser = "admin";
-        adminpassFile = "${config.sops.secrets."nextcloud/adminpass".path}";
       };
 
       # this only loads the modules, config is below in extraOptions

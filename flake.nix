@@ -3,7 +3,7 @@
 
   inputs = {
     # NixOS Stable
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # NixOS Untable - also see the 'unstable-packages' overlay at 'overlays/default.nix'.
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -16,7 +16,7 @@
 
     # Home Manager
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -52,14 +52,11 @@
     # VPN-Confinement
     vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
 
-    # Theming
-    stylix.url = "github:danth/stylix/release-26.05";
-
     # Minecraft server
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
 
     # Private secrets repo
-    nix-secrets.url = "github:Deathlord89/nix-secrets?shallow=1";
+    nix-secrets.url = "github:Deathlord89/nix-secrets";
   };
 
   outputs =

@@ -25,7 +25,6 @@ This repository contains system configuration, user environment, development too
 - Development environment with `nix develop`
 - Declarative partitioning with [disko](https://github.com/nix-community/disko)
 - Modular configuration
-- Declarative themes with [stylix](https://github.com/nix-community/stylix)
 - Deployment of secrets using [sops-nix](https://github.com/Mic92/sops-nix) (**with yubikey**) via a private repository called `nix-secrets`
 - Includes declarative [pre-commit scripts](https://github.com/pre-commit/pre-commit) with [git-hooks.nix](https://github.com/cachix/git-hooks.nix)
 - Built-in development shell via `direnv`

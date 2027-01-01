@@ -1,11 +1,6 @@
 {
   # Systemd-Boot bootloader configuration
   boot = {
-    initrd = {
-      systemd.enable = true;
-      verbose = false;
-    };
-
     loader = {
       efi.canTouchEfiVariables = true;
       systemd-boot = {

@@ -14,7 +14,6 @@
         "/etc/ssh/ssh_host_ed25519_key" = "/etc/ssh/ssh_host_ed25519_key";
       };
       systemd = {
-        enable = lib.mkForce true;
         network.networks."enp3s0" = {
           enable = true;
           name = "enp3s0";
