@@ -44,6 +44,7 @@
 
       passwordFile = "${config.sops.secrets."paperless/adminpass".path}";
       environmentFile = "${config.sops.secrets."paperless/web_env.enc".path}";
+      configureTika = true;
       settings = {
         PAPERLESS_DBHOST = "/run/postgresql";
         PAPERLESS_REDIS = "unix://${config.services.redis.servers.paperless.unixSocket}";
@@ -58,23 +59,15 @@
         ];
 
         PAPERLESS_OCR_LANGUAGE = "deu+eng";
-        PAPERLESS_OCR_MODE = "skip";
+        PAPERLESS_OCR_MODE = "auto";
+        PAPERLESS_OCR_USER_ARGS = {
+          optimize = 1;
+          pdfa_image_compression = "lossless";
+        };
         PAPERLESS_FILENAME_FORMAT = "{{created_year}}/{{correspondent}}/{{created_year}}-{{created_month}}-{{created_day}} {{asn}} {{correspondent}} {{document_type}} {{title}}";
         PAPERLESS_FILENAME_FORMAT_REMOVE_NONE = "true";
-
-        PAPERLESS_TIKA_ENABLED = "1";
-        #PAPERLESS_TIKA_GOTENBERG_ENDPOINT = "http://localhost:${toString config.services.gotenberg.port}";
-        PAPERLESS_TIKA_GOTENBERG_ENDPOINT = "http://localhost:3000";
-        PAPERLESS_TIKA_ENDPOINT = "http://${config.services.tika.listenAddress}:${toString config.services.tika.port}";
       };
     };
-
-    #gotenberg = {
-    #  enable = true;
-    #  #timeout = "300s";
-    #};
-
-    tika.enable = true;
 
     postgresql = {
       ensureUsers = [
@@ -121,20 +114,6 @@
   optional.podman.enable = true;
   virtualisation.oci-containers = {
     containers = {
-      "gotenberg" = {
-        image = "docker.io/gotenberg/gotenberg:8";
-        autoStart = true;
-        ports = [ "127.0.0.1:3000:3000" ];
-        cmd = [
-          "gotenberg"
-          "--chromium-disable-javascript=true"
-          "--chromium-allow-list=file:///tmp/.*"
-        ];
-        labels = {
-          "io.containers.autoupdate" = "registry";
-        };
-        log-driver = "journald";
-      };
       "paperless-ftp-server" = {
         image = "docker.io/garethflowers/ftp-server:latest";
         autoStart = true;
